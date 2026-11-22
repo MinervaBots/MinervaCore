@@ -1,6 +1,22 @@
 // @ts-check
 
 import {themes as prismThemes} from 'prism-react-renderer';
+import {existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {execSync} from 'node:child_process';
+
+const envFile = resolve(process.cwd(), '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+
+function hasGitHistory() {
+  try {
+    execSync('git rev-parse --is-inside-work-tree', {stdio: 'ignore'});
+    return true;
+  } catch {
+    return false;
+  }
+}
+const showLastUpdate = hasGitHistory();
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -52,8 +68,8 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          showLastUpdateAuthor: true,
-          showLastUpdateTime: true,
+          showLastUpdateAuthor: showLastUpdate,
+          showLastUpdateTime: showLastUpdate,
         },
         blog: false,
         // {
@@ -181,10 +197,17 @@ const config = {
     {
       adminPass: process.env.SITE_ACCESS_PASS,
 
-      // Login via GitHub (OAuth). Nenhum dos dois é segredo:
-      // o client_secret fica só no Cloudflare Worker.
-      githubClientId: process.env.GH_OAUTH_CLIENT_ID,
-      authWorkerUrl: process.env.AUTH_WORKER_URL,
+      // Login via GitHub (OAuth). Nenhum dos dois é segredo (o client_secret
+      // fica só no Cloudflare Worker), então já vêm preenchidos: o login
+      // funciona rodando local sem configurar nada. As variáveis de ambiente
+      // continuam podendo sobrescrever.
+      githubClientId: process.env.GH_OAUTH_CLIENT_ID || 'Iv23li9ZhsrVZIL3UWnN',
+      authWorkerUrl: process.env.AUTH_WORKER_URL || 'https://minervacore-auth.minervacore.workers.dev',
+
+      // Endereços cadastrados no GitHub App e no Worker. Em qualquer outro
+      // (outra porta, Codespaces) o login com GitHub não tem como funcionar,
+      // então o editor esconde o botão e oferece o login por token.
+      oauthOrigins: ['https://minervacore.dev', 'http://localhost:3000'],
     },
 };
 

@@ -1,0 +1,15 @@
+{
+  "name": "minervacore-repo",
+  "private": true,
+  "description": "Atalhos para rodar o site direto da raiz do repositório (o código fica em minervacore/)",
+  "scripts": {
+    "postinstall": "npm --prefix minervacore ci",
+    "start": "npm --prefix minervacore start --",
+    "build": "npm --prefix minervacore run build --",
+    "serve": "npm --prefix minervacore run serve --",
+    "clear": "npm --prefix minervacore run clear"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  }
+}
