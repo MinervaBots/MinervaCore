@@ -31,7 +31,7 @@ const GitHubMark = () => (
     </svg>
 );
 
-const LoginScreen = ({ onLogin, adminPass, clientId, workerUrl, initialError }) => {
+const LoginScreen = ({ onLogin, adminPass, clientId, workerUrl, oauthOrigins = [], initialError }) => {
     const [pass, setPass] = useState('');
     const [token, setToken] = useState('');
     const [remember, setRemember] = useState(false); // Estado para lembrar o login
@@ -40,7 +40,12 @@ const LoginScreen = ({ onLogin, adminPass, clientId, workerUrl, initialError }) 
     const [showPass, setShowPass] = useState(false);
     const [showFallback, setShowFallback] = useState(false); // Login antigo, escondido por padrão
 
-    const oauthEnabled = Boolean(clientId && workerUrl);
+    // O GitHub só aceita voltar para os endereços cadastrados no App. Em outra
+    // porta ou no Codespaces o botão levaria a um erro, então nem aparece.
+    const oauthConfigured = Boolean(clientId && workerUrl);
+    const originSupported = oauthOrigins.length === 0 ||
+        (typeof window !== 'undefined' && oauthOrigins.includes(window.location.origin));
+    const oauthEnabled = oauthConfigured && originSupported;
 
     // URL para gerar um novo token no GitHub já preenchido com as permissões necessárias
     const generateTokenUrl = "https://github.com/settings/tokens/new?description=MinervaCore+Editor+Access&scopes=repo";
@@ -158,6 +163,13 @@ const LoginScreen = ({ onLogin, adminPass, clientId, workerUrl, initialError }) 
                     </>
                 )}
 
+                {oauthConfigured && !originSupported && (
+                    <div className="alert alert--info margin-bottom--md" style={{fontSize: '0.85rem'}}>
+                        O login com GitHub só funciona em <strong>minervacore.dev</strong> e em <strong>localhost:3000</strong>.
+                        Neste endereço, entre com seu token pessoal.
+                    </div>
+                )}
+
                 {/* Login antigo: senha da equipe + Personal Access Token */}
                 {(!oauthEnabled || showFallback) && (
                     <form
@@ -267,6 +279,7 @@ export default function Editor() {
     const ADMIN_PASS = siteConfig.customFields?.adminPass || '';
     const CLIENT_ID = siteConfig.customFields?.githubClientId || '';
     const WORKER_URL = siteConfig.customFields?.authWorkerUrl || '';
+    const OAUTH_ORIGINS = siteConfig.customFields?.oauthOrigins || [];
 
     const [session, setSession] = useState(null);
     const [user, setUser] = useState(null);
@@ -382,6 +395,7 @@ export default function Editor() {
                     adminPass={ADMIN_PASS}
                     clientId={CLIENT_ID}
                     workerUrl={WORKER_URL}
+                    oauthOrigins={OAUTH_ORIGINS}
                     initialError={authError}
                 />
             </Layout>
