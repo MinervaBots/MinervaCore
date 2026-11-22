@@ -10,7 +10,7 @@
   ![Node](https://img.shields.io/badge/Node.js-v22-green?logo=node.js)
   ![License](https://img.shields.io/badge/License-MIT-blue)
 
-  [Ver Documentação Online 🚀](https://minervabots.github.io/MinervaCore/)
+  [Ver Documentação Online 🚀](https://minervacore.dev)
 </div>
 
 ---
@@ -25,38 +25,56 @@ Construído sobre o **Docusaurus 3**, o site oferece uma experiência moderna, r
 
 ---
 
-## 🚀 Como Rodar Localmente
+## 🚀 Como Contribuir
 
-Para contribuir com a mudanças no site, siga os passos abaixo.
+### ✍️ Só quero escrever conteúdo
 
-### Pré-requisitos
-* **Node.js** (Versão 20 ou superior recomendada. Testado na v22).
-* **Git**.
+**Não precisa instalar nada.**
 
-### Passo a Passo
+- **Pelo editor do site:** acesse [minervacore.dev/editor](https://minervacore.dev/editor), entre com sua conta do GitHub e escreva com pré-visualização. O editor confere o conteúdo e abre o Pull Request para você.
+- **Pelo próprio GitHub:** abra o arquivo em [`minervacore/docs/`](minervacore/docs) e clique no lápis ✏️, ou aperte <kbd>.</kbd> na página do repositório para abrir o editor web completo.
 
-1.  **Clone o repositório:**
-    ```bash
-    git clone [https://github.com/MinervaBots/MinervaCore.git](https://github.com/MinervaBots/MinervaCore.git)
-    ```
+### 💻 Quero mexer no código do site
 
-2.  **Entre na pasta do projeto:**
-    > ⚠️ **Atenção:** O código do site não está na raiz, mas sim na pasta `minervacore`.
-    ```bash
-    cd MinervaCore/minervacore
-    ```
+#### Opção 1: sem instalar nada (GitHub Codespaces)
 
-3.  **Instale as dependências:**
-    ```bash
-    npm ci
-    ```
+[![Abrir no GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/MinervaBots/MinervaCore)
 
-4.  **Inicie o servidor de desenvolvimento:**
-    ```bash
-    npm start
-    ```
+Abre um VS Code no navegador com tudo já instalado. Quando terminar de carregar, rode no terminal:
 
-O site abrirá automaticamente em `http://localhost:3000/MinervaCore/`.
+```bash
+npm start
+```
+
+O site aparece numa aba de pré-visualização.
+
+> Usa a cota gratuita da sua conta do GitHub: 120 horas por mês no plano Free e 180 no Pro, que estudantes ganham pelo [GitHub Education](https://education.github.com/pack). No Codespaces, o editor do site aceita só o login por token pessoal.
+
+#### Opção 2: no seu computador
+
+Pré-requisitos: [Node.js 22 LTS](https://nodejs.org/) e [Git](https://git-scm.com/).
+
+```bash
+git clone https://github.com/MinervaBots/MinervaCore.git
+cd MinervaCore
+npm install
+npm start
+```
+
+O site abre em **http://localhost:3000/**. Os comandos funcionam tanto na raiz quanto dentro de `minervacore/`, e não é preciso configurar nada (os ajustes opcionais estão em [`minervacore/.env.example`](minervacore/.env.example)).
+
+<details>
+<summary><b>Deu erro? Problemas comuns</b></summary>
+
+| O que aparece | O que fazer |
+|---|---|
+| `npm.ps1 não pode ser carregado porque a execução de scripts foi desabilitada` (PowerShell) | O Windows bloqueia scripts por padrão. Rode uma vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` ou use o Git Bash / Prompt de Comando. |
+| `EBADENGINE` / `Unsupported engine` | Seu Node é antigo demais. Instale o 22 LTS. Quem usa `nvm` (Linux/macOS) ou `fnm`: `nvm use` / `fnm use` pega a versão certa do `.nvmrc`. |
+| `Something is already running on port 3000`, ou a pergunta se quer usar outra porta | Outro programa está na porta 3000. Feche-o: o login com GitHub do editor só funciona nela. |
+| A busca do site não encontra nada | Normal no `npm start`: o índice de busca só é gerado no build. Para testar, rode `npm run build` e depois `npm run serve`. |
+| Baixei o ZIP em vez de clonar | Funciona, mas as páginas não mostram a data da última atualização, que vem do histórico do Git. |
+
+</details>
 
 ---
 

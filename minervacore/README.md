@@ -1,41 +1,24 @@
-# Website
+# Site do MinervaCore
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Este é o código do site, feito com [Docusaurus 3](https://docusaurus.io/).
 
-## Installation
+**Como instalar, rodar e contribuir:** veja o [README principal](../README.md).
 
-```bash
-yarn
-```
-
-## Local Development
+Resumo para quem já tem Node.js 22 e Git:
 
 ```bash
-yarn start
+npm install   # instala as dependências
+npm start     # site em http://localhost:3000/
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Use `npm`, não `yarn`: o repositório tem só o `package-lock.json`, e um segundo
+gerenciador criaria versões de dependências diferentes das usadas no deploy.
 
-## Build
-
-```bash
-yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```bash
-USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+| Pasta | O que tem |
+|---|---|
+| `docs/` | As páginas de conteúdo (Markdown/MDX) |
+| `src/pages/` | Páginas especiais: início e editor |
+| `src/components/` | Componentes React, incluindo o editor |
+| `src/utils/` | Lógica do editor: GitHub, login, verificação de conteúdo |
+| `src/data/homeData.js` | Botões da página inicial |
+| `static/` | Imagens e ícones |
