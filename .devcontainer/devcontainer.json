@@ -1,0 +1,26 @@
+// Ambiente pronto para o GitHub Codespaces (e para o Dev Containers do VS Code)
+// Abre com Node 22 e as dependências já instaladas; é só rodar `npm start`
+{
+  "name": "MinervaCore",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+
+  // Roda uma vez, quando o ambiente é criado
+  "postCreateCommand": "npm install",
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Site MinervaCore",
+      "onAutoForward": "openPreview"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["unifiedjs.vscode-mdx"]
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}
